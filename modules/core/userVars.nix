@@ -13,7 +13,7 @@ let
   f2fsOpts = [
     "noatime"
     "lazytime"
-    "mode=lfs"
+    "atgc"
     "nodiscard"
     "checkpoint_merge"
     "flush_merge"
