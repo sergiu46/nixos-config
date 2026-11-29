@@ -82,7 +82,7 @@
         read -p "Target ROOT partition (e.g., /dev/sda4): " dev_root
         read -p "Enter Config Name: " name
 
-        local efi_name=$(echo "''${name:0:4}" | tr '[:lower:]' '[:upper:]')EFI
+        local efi_name=$(echo "''${name:0:2}''${name: -2}" | tr '[:lower:]' '[:upper:]')EFI
         local root_name="$name"
 
         if [ -b "$dev_boot" ] && [ -b "$dev_root" ]; then
@@ -135,7 +135,7 @@
 
       mount-portable() {
         read -p "Enter Config Name to mount: " name
-        local efi_name=$(echo "''${name:0:4}" | tr '[:lower:]' '[:upper:]')EFI
+        local efi_name=$(echo "''${name:0:2}''${name: -2}" | tr '[:lower:]' '[:upper:]')EFI
 
         sudo umount /dev/mapper/"$name" 2>/dev/null || true
         sudo cryptsetup close "$name" 2>/dev/null || true

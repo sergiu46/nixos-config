@@ -43,7 +43,13 @@ in
   primaryUser = "sergiu";
 
   # Porable boot partition label
-  efiLabel = "${lib.toUpper (builtins.substring 0 4 configName)}EFI";
+  efiLabel =
+    let
+      len = builtins.stringLength configName;
+      first = builtins.substring 0 2 configName;
+      last = builtins.substring (lib.max 0 (len - 2)) 2 configName;
+    in
+    "${lib.toUpper (first + last)}EFI";
 
   btrfs = {
     label = configName;

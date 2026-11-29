@@ -42,7 +42,7 @@
           ./modules/software/roCEI.nix
         ];
 
-        BAR-Plus = mkHost system "25.11" [
+        Samsung-BAR = mkHost system "25.11" [
           ./hosts/portable.nix
           ./users/sergiu/sergiu.nix
           ./modules/core/system.nix
@@ -58,7 +58,7 @@
 
         ];
 
-        FIT-Plus = mkHost system "26.05" [
+        Samsung-FIT = mkHost system "26.05" [
           ./hosts/portable.nix
           ./users/sergiu/sergiu.nix
           ./modules/core/system.nix
