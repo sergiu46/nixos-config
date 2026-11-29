@@ -26,6 +26,7 @@
     # Utilities
     git
     cryptsetup
+    flashbench
     # Unstable apps
     unstable.telegram-desktop
     unstable.bitwarden-desktop
