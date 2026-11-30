@@ -120,11 +120,6 @@
     options = [ "noatime" ];
   };
 
-  # --- Nix ---
-  # Dedup after the files are already written = extra writes on flash.
-  # Run `nix store optimise` manually (the `clean` alias does) if space gets tight.
-  nix.settings.auto-optimise-store = lib.mkForce false;
-
   # --- Hardware ---
   hardware = {
     cpu.amd.updateMicrocode = true;
