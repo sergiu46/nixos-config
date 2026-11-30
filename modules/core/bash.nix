@@ -93,7 +93,7 @@
           echo "--------------------------------------------------"
           read -p "REALLY wipe these partitions? (y/n): " CONFIRM
 
-          if [ "$CONFIRM" == "y" ]; then
+          if [ "''${CONFIRM,,}" == "y" ]; then
 
             # Umount drives if they are mounted
             sudo umount -l "$dev_boot" "$dev_root" 2>/dev/null || true
@@ -146,6 +146,8 @@
 
             echo "--------------------------------------------------"
             echo "Success! You can now run: mount-portable (select $name)"
+          else
+            echo "Aborted. Nothing was changed."
           fi
         else
           echo "Error: Partition devices not found. Check your paths."
