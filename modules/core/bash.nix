@@ -94,7 +94,15 @@
           read -p "REALLY wipe these partitions? (y/n): " CONFIRM
 
           if [ "$CONFIRM" == "y" ]; then
+
+            # Umount drives if they are mounted
             sudo umount -l "$dev_boot" "$dev_root" 2>/dev/null || true
+            local m
+            for m in $(lsblk -nrpo NAME,TYPE "$dev_root" | awk '$2=="crypt"{print $1}'); do
+              sudo umount -A "$m" 2>/dev/null || true
+              sudo cryptsetup close "$m"
+            done
+
 
             echo "Formatting Boot partition as FAT32..."
             sudo mkfs.fat -F 32 -n "$efi_name" "$dev_boot"
@@ -148,9 +156,14 @@
         read -p "Enter Config Name to mount: " name
         local efi_name=$(echo "''${name:0:2}''${name: -2}" | tr '[:lower:]' '[:upper:]')EFI
 
-        sudo umount /dev/mapper/"$name" 2>/dev/null || true
-        sudo cryptsetup close "$name" 2>/dev/null || true
-        sudo umount /dev/disk/by-label/"$efi_name" 2>/dev/null || true
+        # Umount EFI
+        sudo umount -A /dev/disk/by-label/"$efi_name" 2>/dev/null || true
+        # Close the container if it is open, whatever its mapper name is
+        local mapper
+        for mapper in $(lsblk -nrpo NAME,TYPE "$(readlink -f /dev/disk/by-label/"''${name}-CRYPT")" 2>/dev/null | awk '$2=="crypt"{print $1}'); do
+          sudo umount -A "$mapper" 2>/dev/null || true
+          sudo cryptsetup close "$mapper"
+        done
 
         sudo mkdir -p /mnt
         sudo cryptsetup open --perf-no_read_workqueue --perf-no_write_workqueue \
