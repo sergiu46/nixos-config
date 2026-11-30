@@ -182,7 +182,9 @@
 
           fsck.fat -a -w -v "$dev_path" >/dev/null 2>&1 || true
           parted -s /dev/"$parent_disk" set "$part_num" esp off >/dev/null 2>&1
+          parted -s /dev/"$parent_disk" set "$part_num" msftres on >/dev/null 2>&1
           parted -s /dev/"$parent_disk" set "$part_num" hidden on >/dev/null 2>&1
+          parted -s /dev/"$parent_disk" set "$part_num" no_automount on >/dev/null 2>&1
 
           echo "EFI partition unmounted and hidden."
         fi
