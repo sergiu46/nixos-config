@@ -104,7 +104,18 @@
 
             # Apply the hidden flag
             sudo parted -s "$disk" set "$part_num" esp off
+            sudo parted -s "$disk" set "$part_num" msftres on
             sudo parted -s "$disk" set "$part_num" hidden on
+            sudo parted -s "$disk" set "$part_num" no_automount on
+
+            # Hide the Ventoy EFI partition on this disk
+            local dev_vtoy=$(lsblk -prno NAME,LABEL "$disk" | awk '$2=="VTOYEFI"{print $1}')
+            if [ -n "$dev_vtoy" ]; then
+              local vtoy_num=$(lsblk -no PARTN "$dev_vtoy")
+              sudo parted -s "$disk" set "$vtoy_num" msftres on
+              sudo parted -s "$disk" set "$vtoy_num" hidden on
+              sudo parted -s "$disk" set "$vtoy_num" no_automount on
+            fi
 
             echo "Encrypting Root partition (LUKS2, AES-256-XTS, 4K sectors)..."
             sudo cryptsetup luksFormat \

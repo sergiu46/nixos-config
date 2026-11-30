@@ -204,7 +204,9 @@
         PARENT_DISK=$(${pkgs.util-linux}/bin/lsblk -no pkname "$DEV_PATH")
         PART_NUM=$(${pkgs.util-linux}/bin/lsblk -no PARTN "$DEV_PATH")
         ${pkgs.parted}/bin/parted -s /dev/"$PARENT_DISK" set "$PART_NUM" esp off
+        ${pkgs.parted}/bin/parted -s /dev/"$PARENT_DISK" set "$PART_NUM" msftres on
         ${pkgs.parted}/bin/parted -s /dev/"$PARENT_DISK" set "$PART_NUM" hidden on
+        ${pkgs.parted}/bin/parted -s /dev/"$PARENT_DISK" set "$PART_NUM" no_automount on
       '';
     };
   };
