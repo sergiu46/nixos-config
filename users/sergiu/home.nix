@@ -55,6 +55,8 @@
         enabled-extensions = [
           pkgs.gnomeExtensions.system-monitor.extensionUuid
           pkgs.gnomeExtensions.alphabetical-app-grid.extensionUuid
+          pkgs.gnomeExtensions.top-bar-organizer.extensionUuid
+          pkgs.gnomeExtensions.gjs-osk.extensionUuid
         ];
         favorite-apps = [
           "org.gnome.Nautilus.desktop"
