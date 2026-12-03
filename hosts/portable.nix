@@ -37,14 +37,6 @@
     # before handing off to the real system.
     initrd = {
       systemd.enable = true;
-
-      # Fast decompression over smaller image size
-      compressor = "zstd";
-      compressorArgs = [
-        "-1"
-        "-T0"
-      ];
-
       availableKernelModules = [
         # USB storage transport (the drive itself)
         "uas"
