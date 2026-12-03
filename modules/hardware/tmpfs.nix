@@ -130,10 +130,10 @@ in
   };
 
   # Log Handling: Keep logs in RAM and limited in size
-  services.journald.extraConfig = ''
-    Storage=volatile
-    RuntimeMaxUse=128M
-  '';
+  services.journald.settings.Journal = {
+    Storage = "volatile";
+    RuntimeMaxUse = "128M";
+  };
 
   # Nix Settings
   systemd.services.nix-daemon.environment.TMPDIR = "/var/cache/nix-build";

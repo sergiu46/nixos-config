@@ -33,7 +33,7 @@
     gpart
 
     # Office
-    libreoffice-fresh
+    libreoffice
     hunspell
     hunspellDicts.en_US
     hunspellDicts.ro_RO

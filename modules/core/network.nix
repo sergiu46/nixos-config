@@ -32,11 +32,10 @@
     openFirewall = true; # Opens UDP port 5353 in the firewall
 
     # Broadcast this machine on the network so other devices can discover it
-    publish = {
-      enable = true;
-      addresses = true;
-      workstation = true;
+    settings.publish = {
+      "disable-publishing" = false;
+      publish-addresses = true;
+      publish-workstation = true;
     };
   };
-
 }

@@ -36,7 +36,6 @@
     # Initrd: early boot environment that finds, unlocks, and mounts root
     # before handing off to the real system.
     initrd = {
-      systemd.enable = true;
       availableKernelModules = [
         # USB storage transport (the drive itself)
         "uas"
@@ -55,9 +54,7 @@
         "rtsx_pci"
         "sdhci_acpi"
         "sdhci_pci"
-
       ];
-
     };
 
     # Kernel parameters

@@ -81,7 +81,7 @@
   environment.systemPackages = with pkgs; [
     adwaita-qt # Qt engine for Adwaita style
     adwaita-qt6 # Qt6 version
-    libsForQt5.qt5.qtwayland # Wayland libraries for Qt5
+    qt5.qtwayland # Wayland libraries for Qt5
     kdePackages.qtwayland # Wayland libraries for Qt6
     adwaita-icon-theme
     glib

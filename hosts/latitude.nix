@@ -133,10 +133,10 @@
       "modesetting"
     ];
 
-    journald.extraConfig = ''
-      SystemMaxUse=500M
-      MaxRetentionSec=1month
-    '';
+    journald.settings.Journal = {
+      SystemMaxUse = "500M";
+      MaxRetentionSec = "1month";
+    };
   };
 
   # --- Firefox (Intel graphics workarounds) ---
