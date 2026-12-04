@@ -1,6 +1,7 @@
 {
   pkgs,
   stateVersion,
+  config,
   ...
 }:
 
@@ -68,6 +69,17 @@
         ];
       };
     };
+  };
+
+  gtk = {
+    enable = true;
+    theme = {
+      name = "Adwaita-dark";
+      package = pkgs.gnome-themes-extra;
+    };
+    gtk4.theme = config.gtk.theme; # or null to adopt the new default
+    gtk3.extraConfig.gtk-application-prefer-dark-theme = 1;
+    gtk4.extraConfig.gtk-application-prefer-dark-theme = 1;
   };
 
   # Configure the SSH Client to use bitwarden
