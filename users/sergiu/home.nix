@@ -18,7 +18,7 @@
     [Desktop Entry]
     Type=Application
     Name=Bitwarden
-    Exec=${pkgs.coreutils}/bin/env GTK_THEME=Adwaita:dark ${pkgs.unstable.bitwarden-desktop}/bin/bitwarden --autostart
+    Exec=${pkgs.unstable.bitwarden-desktop}/bin/bitwarden --autostart
     Icon=bitwarden
     X-GNOME-Autostart-enabled=true
     StartupNotify=false
@@ -31,6 +31,7 @@
     settings = {
       "org/gnome/desktop/interface" = {
         color-scheme = "prefer-dark";
+        gtk-theme = "Adwaita-dark";
         show-battery-percentage = true;
       };
       # Show week numbers in calendar
