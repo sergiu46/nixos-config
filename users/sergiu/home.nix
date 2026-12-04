@@ -71,6 +71,7 @@
     };
   };
 
+  # GTK Dark theme
   gtk = {
     enable = true;
     theme = {
@@ -80,6 +81,14 @@
     gtk4.theme = config.gtk.theme; # or null to adopt the new default
     gtk3.extraConfig.gtk-application-prefer-dark-theme = 1;
     gtk4.extraConfig.gtk-application-prefer-dark-theme = 1;
+  };
+
+  # System monitor to left
+  dconf.settings."org/gnome/shell/extensions/top-bar-organizer-plus" = {
+    left-box-order = [
+      "activities"
+      "system-monitor@gnome-shell-extensions.gcampax.github.com"
+    ];
   };
 
   # Configure the SSH Client to use bitwarden
