@@ -45,14 +45,6 @@
     profiles.user.databases = [
       {
         settings = {
-          # Display & Performance Features
-          "org/gnome/mutter" = {
-            experimental-features = [
-              "xwayland-native-scaling"
-              "scale-monitor-framebuffer"
-              "variable-refresh-rate"
-            ];
-          };
           # auto timezone
           "org/gnome/desktop/datetime" = {
             automatic-timezone = true;
@@ -68,13 +60,11 @@
   # Session variables for Wayland support
   environment.sessionVariables = {
     NIXOS_OZONE_WL = "1";
-    QT_QPA_PLATFORM = "wayland";
     QT_QPA_PLATFORMTHEME = "gnome";
     QT_QUICK_CONTROLS_STYLE = "Basic";
     QT_AUTO_SCREEN_SCALE_FACTOR = "1";
     QT_SCREEN_SCALE_FACTORS = "1";
     QT_SCALE_FACTOR_ROUNDING_POLICY = "RoundPreferFloor";
-    ELECTRON_OZONE_PLATFORM_HINT = "auto";
   };
 
   # Apps need these 'engines' installed to render the themes correctly

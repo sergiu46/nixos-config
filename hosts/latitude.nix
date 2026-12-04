@@ -65,7 +65,6 @@
 
     # Kernel parameters
     kernelParams = [
-      "scsi_mod.use_blk_mq=1" # Multi-queue for storage
       "intel_pstate=active" # Keeps the CPU responsive
       "i915.enable_guc=3" # Enables GuC submission and HuC authentication
       "i915.enable_fbc=1" # Saves battery and reduces heat
@@ -115,7 +114,6 @@
       extraPackages = with pkgs; [
         intel-media-driver
         intel-vaapi-driver
-        intel-compute-runtime # OpenCL compute support
         vpl-gpu-rt # Intel Video Processing Library runtime
         libvdpau-va-gl
       ];
