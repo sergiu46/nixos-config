@@ -10,7 +10,7 @@
     # Gnome extensions
     gnomeExtensions.system-monitor
     gnomeExtensions.alphabetical-app-grid
-    gnomeExtensions.top-bar-organizer
+    gnomeExtensions.top-bar-organizer-plus
     # Shell
     curl
     wget
