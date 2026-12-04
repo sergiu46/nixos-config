@@ -11,7 +11,6 @@
     gnomeExtensions.system-monitor
     gnomeExtensions.alphabetical-app-grid
     gnomeExtensions.top-bar-organizer
-    gnomeExtensions.gjs-osk
     # Shell
     curl
     wget
