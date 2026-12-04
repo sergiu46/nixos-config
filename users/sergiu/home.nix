@@ -18,7 +18,7 @@
     [Desktop Entry]
     Type=Application
     Name=Bitwarden
-    Exec=${pkgs.unstable.bitwarden-desktop}/bin/bitwarden --autostart
+    Exec=${pkgs.coreutils}/bin/env GTK_THEME=Adwaita:dark ${pkgs.unstable.bitwarden-desktop}/bin/bitwarden --autostart
     Icon=bitwarden
     X-GNOME-Autostart-enabled=true
     StartupNotify=false
