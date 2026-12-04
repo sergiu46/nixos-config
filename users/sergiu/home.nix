@@ -25,11 +25,6 @@
     Terminal=false
   '';
 
-  # Dark mode variables
-  home.sessionVariables = {
-    COLOR_SCHEME = "prefer-dark";
-  };
-
   # GNOME customization
   dconf = {
     enable = true;
