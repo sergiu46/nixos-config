@@ -57,22 +57,18 @@
     ];
   };
 
-  # Session variables for Wayland support
+  # Session variables
   environment.sessionVariables = {
     NIXOS_OZONE_WL = "1";
-    QT_QPA_PLATFORMTHEME = "gnome";
+    QT_QPA_PLATFORMTHEME = "gtk3"; # Qt6 apps follow GNOME's Dark Style via the portal
     QT_QUICK_CONTROLS_STYLE = "Basic";
-    QT_AUTO_SCREEN_SCALE_FACTOR = "1";
-    QT_SCREEN_SCALE_FACTORS = "1";
     QT_SCALE_FACTOR_ROUNDING_POLICY = "RoundPreferFloor";
   };
 
-  # Apps need these 'engines' installed to render the themes correctly
+  # Qt Wayland plugins and base icons
   environment.systemPackages = with pkgs; [
-    adwaita-qt # Qt engine for Adwaita style
-    adwaita-qt6 # Qt6 version
-    qt5.qtwayland # Wayland libraries for Qt5
-    kdePackages.qtwayland # Wayland libraries for Qt6
+    qt5.qtwayland
+    kdePackages.qtwayland
     adwaita-icon-theme
     glib
   ];

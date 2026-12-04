@@ -75,26 +75,6 @@
     };
   };
 
-  # # QT dark theme
-  # qt = {
-  #   enable = true;
-  #   platformTheme.name = "adwaita";
-  #   style = {
-  #     name = "adwaita-dark";
-  #     package = pkgs.adwaita-qt;
-  #   };
-  # };
-
-  # # GTK dark theme
-  # gtk = {
-  #   enable = true;
-  #   theme = {
-  #     name = "Adwaita-dark";
-  #     package = pkgs.gnome-themes-extra;
-  #   };
-  #   gtk4.theme = null;
-  # };
-
   # Configure the SSH Client to use bitwarden
   programs.ssh = {
     enable = true;
