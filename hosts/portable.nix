@@ -93,7 +93,7 @@
   # --- Filesystems ---
   boot.initrd.luks.devices.${userVars.f2fs.label} = {
     device = "/dev/disk/by-label/${userVars.f2fs.label}-CRYPT";
-    allowDiscards = true;
+    allowDiscards = false;
     bypassWorkqueues = true;
   };
 

@@ -139,7 +139,7 @@
             sudo cryptsetup open --perf-no_read_workqueue --perf-no_write_workqueue "$dev_root" "$name"  
 
             echo "Formatting Root partition as F2FS..."
-            sudo mkfs.f2fs -f -l "$root_name" -s 2 -o 10 -t 0 \
+            sudo mkfs.f2fs -f -l "$root_name" -s 2 -o 5 -t 0 \
               -O extra_attr,inode_checksum,sb_checksum,compression "/dev/mapper/$name"
 
             sudo cryptsetup close "$name"
