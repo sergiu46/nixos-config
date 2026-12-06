@@ -9,7 +9,7 @@
 
       # Trigger shutdown after idle timeout
       IdleAction = "poweroff";
-      IdleActionSec = "1800"; # Time in seconds (e.g., 1800 = 30 minutes)
+      IdleActionSec = "3600"; # Time in seconds
     };
   };
 
