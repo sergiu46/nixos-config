@@ -21,6 +21,11 @@ in
       BraveVPNDisabled = true;
       BraveNewsDisabled = true;
       BraveTalkDisabled = true;
+      ShowFullUrlsInAddressBar = true;
+      DefaultSearchProviderEnabled = true;
+      DefaultSearchProviderName = "Google";
+      DefaultSearchProviderSearchURL = "https://www.google.com/search?q={searchTerms}";
+      DefaultSearchProviderSuggestURL = "https://www.google.com/complete/search?client=chrome&q={searchTerms}";
     };
   };
 }
