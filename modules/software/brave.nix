@@ -5,7 +5,7 @@ let
     "--restore-last-session"
     "--hide-crash-restore-bubble"
     "--disable-gpu-shader-disk-cache"
-    "--disable-features=WaylandFractionalScaleV1,OutdatedBuildDetector,UseChromeOSDirectVideoDecoder"
+    "--disable-features=WaylandFractionalScaleV1"
   ];
 in
 {
