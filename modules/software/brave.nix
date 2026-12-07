@@ -9,9 +9,18 @@ let
   ];
 in
 {
-  environment.systemPackages = [
-    (pkgs.unstable.brave.override {
+  programs.brave = {
+    enable = true;
+    package = pkgs.unstable.brave.override {
       commandLineArgs = lib.concatStringsSep " " braveFlags;
-    })
-  ];
+    };
+
+    policies = {
+      BraveRewardsDisabled = true;
+      BraveWalletDisabled = true;
+      BraveVPNDisabled = true;
+      BraveNewsDisabled = true;
+      BraveTalkDisabled = true;
+    };
+  };
 }
