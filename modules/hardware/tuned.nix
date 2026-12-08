@@ -14,9 +14,12 @@
         battery_detection = true;
       };
       profiles = {
-        power-saver = "powersave";
-        balanced = "portable-balanced";
         performance = "throughput-performance";
+        balanced = "portable-balanced";
+        power-saver = "powersave";
+      };
+      battery = {
+        balanced = "powersave";
       };
     };
     profiles."portable-balanced" = {
@@ -28,7 +31,6 @@
         energy_performance_preference = "balance_power";
       };
       acpi = {
-        # Tuned safely skips this if a host lacks /sys/firmware/acpi/platform_profile
         platform_profile = "low-power";
       };
     };
