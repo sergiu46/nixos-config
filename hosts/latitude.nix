@@ -135,6 +135,13 @@
       SystemMaxUse = "500M";
       MaxRetentionSec = "1month";
     };
+
+    # Power management
+    power-profiles-daemon.enable = true; # Power profiles for laptops
+    thermald.enable = true; # Intel Thermal management
+    upower.enable = true; # Power management
+    tlp.enable = false; # Disable TLP (conflicts with power-profiles-daemon)
+
   };
 
   # --- Firefox (Intel graphics workarounds) ---

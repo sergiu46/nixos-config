@@ -20,20 +20,6 @@
     geoclue2.enable = true; # Location for timezone
   };
 
-  # Power management
-  services = {
-    thermald.enable = true;
-    power-profiles-daemon.enable = true; # Power profiles for laptops
-    upower.enable = true; # Power management
-    tlp.enable = false; # Disable TLP (conflicts with power-profiles-daemon)
-  };
-  systemd.services.thermald.serviceConfig = {
-    ExecStart = [
-      ""
-      "${pkgs.thermald}/bin/thermald --no-daemon --dbus-enable --adaptive"
-    ];
-  };
-
   hardware = {
     bluetooth.enable = true; # Enable Bluetooth
     wirelessRegulatoryDatabase = true;

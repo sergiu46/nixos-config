@@ -137,6 +137,10 @@
     locate.enable = false; # disable file indexing
     xserver.wacom.enable = true; # Wacom tablet support
 
+    # Power management
+    thermald.enable = true; # Intel Thermal management
+    upower.enable = true; # Power management
+
     # Video Drivers. Order matters! Specific drivers first, fallbacks last.
     xserver.videoDrivers = [
       "amdgpu" # Modern AMD
