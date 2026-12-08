@@ -14,16 +14,24 @@
     displayManager.gdm.enable = true; # GDM Display Manager
     gnome.gnome-keyring.enable = true; # GNOME keyring
 
-    # Power management
-    power-profiles-daemon.enable = true; # Power profiles for laptops
-    thermald.enable = true; # Intel Thermal management
-    upower.enable = true; # Power management
-    tlp.enable = false; # Disable TLP (conflicts with power-profiles-daemon)
-
     # Other services
     fstrim.enable = true; # Enable periodic TRIM for SSDs
     libinput.enable = true; # Input device management
     geoclue2.enable = true; # Location for timezone
+  };
+
+  # Power management
+  services = {
+    thermald.enable = true;
+    power-profiles-daemon.enable = true; # Power profiles for laptops
+    upower.enable = true; # Power management
+    tlp.enable = false; # Disable TLP (conflicts with power-profiles-daemon)
+  };
+  systemd.services.thermald.serviceConfig = {
+    ExecStart = [
+      ""
+      "${pkgs.thermald}/bin/thermald --no-daemon --dbus-enable --adaptive"
+    ];
   };
 
   hardware = {
