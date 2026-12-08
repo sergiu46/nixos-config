@@ -19,23 +19,15 @@ let
     before = [ "home-manager-${n}.service" ];
   }) normalUsers;
 
-  # Persistent bind mount for ~/.cache/nix (tarball/fetcher/eval caches).
-  # Lives on the real disk so it survives reboots, while the rest of ~/.cache stays in RAM.
-  # systemd orders it after the ~/.cache tmpfs automatically (nested path).
-  nixCacheMounts = lib.mapAttrsToList (n: u: {
-    what = "/var/lib/nix-user-cache/${n}";
-    where = "${u.home}/.cache/nix";
-    type = "none";
-    options = "bind";
-    wantedBy = [ "local-fs.target" ];
-    before = [ "home-manager-${n}.service" ];
-  }) normalUsers;
 in
 {
-  # Backing directories for the persistent ~/.cache/nix bind mounts
-  systemd.tmpfiles.rules = lib.mapAttrsToList (
-    n: u: "d /var/lib/nix-user-cache/${n} 0700 ${n} ${u.group} -"
-  ) normalUsers;
+  # Persistent Nix builds
+  systemd.tmpfiles.rules = lib.concatLists (
+    lib.mapAttrsToList (n: u: [
+      "d /var/lib/nix-user-cache/${n} 0700 ${n} ${u.group} -"
+      "L+ ${u.home}/.cache/nix - - - - /var/lib/nix-user-cache/${n}"
+    ]) normalUsers
+  );
 
   systemd.user.services.user-symlinks = {
     description = "User symlinks";
@@ -104,7 +96,7 @@ in
   boot.tmp.cleanOnBoot = true;
 
   # User .cache mounts (+ persistent ~/.cache/nix on top)
-  systemd.mounts = userCacheMounts ++ nixCacheMounts;
+  systemd.mounts = userCacheMounts;
 
   # Browser Speedup: Profile-sync-daemon (latest from unstable)
   services.psd.enable = true;
