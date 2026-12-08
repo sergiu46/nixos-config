@@ -52,6 +52,10 @@
           "org/gnome/system/location" = {
             enabled = true;
           };
+          # Disable gnome donate notification
+          "org/gnome/settings-daemon/plugins/housekeeping" = {
+            donation-reminder-enabled = false;
+          };
         };
       }
     ];
