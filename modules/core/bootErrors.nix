@@ -49,22 +49,22 @@ in
     wantedBy = [ "graphical-session.target" ];
     after = [ "graphical-session.target" ];
     script = ''
-      # 1. Check for failed systemd services
-      FAILED_COUNT=$(systemctl list-units --state=failed --no-legend | wc -l)
+      set -uo pipefail
 
-      if [ "$FAILED_COUNT" -gt 0 ]; then
+      failed_count=$(systemctl list-units --state=failed --no-legend | wc -l)
+      hw_count=$(journalctl -k -p 3 -q --no-pager | grep -iE "${critPattern}" | grep -c .)
+
+      if [ "$failed_count" -gt 0 ] || [ "$hw_count" -gt 0 ]; then
+        # Strip ANSI escape sequences and cap lines so long logs stay readable in popups.
+        details=$(
+          ${bootErrors}/bin/boot-errors \
+            | ${pkgs.gnused}/bin/sed -r 's/\x1B\[[0-9;]*[mK]//g' \
+            | head -n 25
+        )
+
         ${pkgs.libnotify}/bin/notify-send -u critical -t 15000 \
-          "Boot Services Failed" \
-          "$FAILED_COUNT service(s) failed on ${config.networking.hostName}. Run 'boot-errors' for details."
-      fi
-
-      # 2. Check for critical hardware, GPU, CPU, and filesystem faults (btrfs, ext4, f2fs, zfs)
-      ERROR_COUNT=$(journalctl -k -p 3 -q --no-pager | grep -iE "${critPattern}" | grep -c .)
-
-      if [ "$ERROR_COUNT" -gt 0 ]; then
-        ${pkgs.libnotify}/bin/notify-send -u critical -t 15000 \
-          "Hardware / Storage Error Detected" \
-          "$ERROR_COUNT critical hardware or filesystem error(s) detected. Run 'boot-errors' for details."
+          "Boot Issues on ${config.networking.hostName} ($failed_count svc, $hw_count hw)" \
+          "$details"
       fi
     '';
   };
