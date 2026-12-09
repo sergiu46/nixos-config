@@ -40,7 +40,7 @@ in
 
     script = ''
       # BRAVE SETUP
-      rm -f "$HOME/.config/BraveSoftware/Brave-Browser/Singleton*"
+      rm -f rm -f "$HOME"/.config/BraveSoftware/Brave-Browser/Singleton*
 
       # TELEGRAM SETUP
       mkdir -p "$HOME/.cache/telegram_cache"
