@@ -1,25 +1,20 @@
 { ... }:
 
 {
-  services = {
+  services.udev.extraRules = ''
+    # Internal non-rotational NVMe / eMMC: let hardware queuing handle ordering
+    ACTION=="add|change", SUBSYSTEM=="block", KERNEL=="nvme[0-9]*|mmcblk[0-9]*", \
+      ATTR{queue/rotational}=="0", ATTR{queue/scheduler}="none"
 
-    udev.extraRules = ''
-      # Keep none or mq-deadline for internal NVMe/SSD
-      ACTION=="add|change", \
-        KERNEL=="nvme[0-9]*|mmcblk[0-9]*", \
-        ATTR{queue/rotational}=="0", \
-        ATTR{queue/scheduler}="none"
+    # Any USB block disk: bfq helps keep interactive I/O responsive on flash drives
+    ACTION=="add|change", SUBSYSTEM=="block", KERNEL=="sd[a-z]", ENV{ID_BUS}=="usb", \
+      ATTR{queue/scheduler}="bfq", ATTR{queue/read_ahead_kb}="64"
 
-      ACTION=="add|change", SUBSYSTEM=="block", KERNEL=="sd[a-z]", ENV{ID_BUS}=="usb", \
-        ATTR{queue/scheduler}="bfq", ATTR{queue/read_ahead_kb}="128"
+    # LUKS dm-crypt volumes (works regardless of which underlying USB stick is unlocked)
+    ACTION=="add|change", SUBSYSTEM=="block", KERNEL=="dm-[0-9]*", ENV{DM_UUID}=="CRYPT-*", \
+      ATTR{queue/read_ahead_kb}="64"
 
-      # f2fs reads through the dm-crypt device, which has its own readahead
-      ACTION=="add|change", SUBSYSTEM=="block", KERNEL=="dm-[0-9]*", ENV{DM_UUID}=="CRYPT-*", \
-        ATTR{queue/read_ahead_kb}="128"
-
-      # Ghost Mode: Hide internal drives of the host machine
-      # SUBSYSTEM=="block", ATTRS{removable}=="0", ENV{UDISKS_IGNORE}="1"
-    '';
-
-  };
+    # Optional Ghost Mode: hide non-removable host block disks from udisks desktop UIs
+    # ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", ATTR{removable}=="0", ENV{UDISKS_IGNORE}="1"
+  '';
 }
