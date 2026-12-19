@@ -18,19 +18,9 @@
     kdiskmark
 
     #Gparted
-    gparted
-    parted
+    gparted-full
     gptfdisk
-    f2fs-tools
-    e2fsprogs
-    exfatprogs
-    dosfstools
-    mtools
-    btrfs-progs
-    ntfs3g
-    xfsprogs
-    xfsdump
-    gpart
+    parted
 
     # Office
     libreoffice
