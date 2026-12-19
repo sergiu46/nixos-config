@@ -8,7 +8,7 @@
 
     # Any USB block disk: bfq helps keep interactive I/O responsive on flash drives
     ACTION=="add|change", SUBSYSTEM=="block", KERNEL=="sd[a-z]", ENV{ID_BUS}=="usb", \
-      ATTR{queue/scheduler}="bfq", ATTR{queue/read_ahead_kb}="1024"
+      ATTR{queue/scheduler}="mq-deadline", ATTR{queue/read_ahead_kb}="1024"
 
     # LUKS dm-crypt volumes (works regardless of which underlying USB stick is unlocked)
     ACTION=="add|change", SUBSYSTEM=="block", KERNEL=="dm-[0-9]*", ENV{DM_UUID}=="CRYPT-*", \
