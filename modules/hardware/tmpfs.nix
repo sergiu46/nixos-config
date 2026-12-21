@@ -24,6 +24,8 @@ in
   # Persistent Nix builds
   systemd.tmpfiles.rules = lib.concatLists (
     lib.mapAttrsToList (n: u: [
+      "d ${u.home}/.config 0700 ${n} ${u.group} -"
+      "d ${u.home}/.cache 0755 ${n} ${u.group} -"
       "d ${u.home}/.config/nix-cache 0700 ${n} ${u.group} -"
       "L+ ${u.home}/.cache/nix - - - - ${u.home}/.config/nix-cache"
     ]) normalUsers
