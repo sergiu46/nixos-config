@@ -24,6 +24,7 @@
     btop
     usbutils
     fastfetch
+    f2fs-tools
     # Utilities
     git
     cryptsetup
