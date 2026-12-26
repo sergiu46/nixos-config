@@ -139,6 +139,9 @@
 
   nixpkgs.config.allowUnfree = true;
 
+  programs.appimage.enable = true;
+  programs.appimage.binfmt = true;
+
   # System state version
   system.stateVersion = stateVersion;
 }
